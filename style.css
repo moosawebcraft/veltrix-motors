@@ -1,0 +1,674 @@
+/* ============================================================
+   VELTRIX GX — style.css
+   Production-grade stylesheet. Tailwind (CDN) handles utility
+   classes in the markup; everything custom to the Veltrix brand
+   lives here.
+
+   Table of Contents:
+     1. Fonts & Design Tokens (CSS Variables)
+     2. Base / Global Resets
+     3. Typography Helpers
+     4. Custom Scrollbar
+     5. Hero
+     6. Scanner Line Effect
+     7. Glass Card
+     8. Preloader
+     9. Navbar (sticky state + active link)
+    10. Mobile Navigation (hamburger + panel + overlay)
+    11. Scroll Reveal Animations
+    12. Premium Button
+    13. Image Hover Polish
+    14. Scroll Progress Bar
+    15. Back To Top Button
+    16. Animated Stat Progress Bars
+    17. Premium Footer
+    18. Accessibility (focus states, reduced motion)
+   ============================================================ */
+
+/* ============================================================
+   1. FONTS & DESIGN TOKENS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Outfit:wght@100;400;900&display=swap');
+
+:root {
+    /* Brand palette — do not alter, matches existing visual identity */
+    --primary-red: #ff003c;
+    --deep-black: #050505;
+    --charcoal: #111111;
+    --charcoal-soft: #1a1a1a;
+    --silver: #c9c9c9;
+    --silver-muted: #71717a; /* zinc-500 equivalent used across copy */
+
+    /* Fonts */
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+
+    /* Motion timing (kept consistent across custom components) */
+    --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-sharp: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+/* ============================================================
+   2. BASE / GLOBAL RESETS
+   ============================================================ */
+body {
+    background-color: var(--deep-black);
+    color: white;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ============================================================
+   3. TYPOGRAPHY HELPERS
+   ============================================================ */
+.heading-tech {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.red-accent { color: var(--primary-red); }
+.bg-red-accent { background-color: var(--primary-red); }
+
+/* ============================================================
+   4. CUSTOM SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: var(--primary-red); }
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero-main {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(5, 5, 5, 1)), url('assets/images/veltrix-car.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+
+/* ============================================================
+   6. SCANNER LINE EFFECT
+   ============================================================ */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-red);
+    box-shadow: 0 0 15px var(--primary-red);
+    animation: scan 4s infinite linear;
+    z-index: 10;
+}
+
+@keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+}
+
+/* ============================================================
+   7. GLASS CARD
+   ============================================================ */
+.glass-card {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   8. PRELOADER
+   ============================================================ */
+#preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--deep-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.preloader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-mark {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+
+.preloader-bar {
+    width: 220px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.preloader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-red);
+    box-shadow: 0 0 10px var(--primary-red);
+    transition: width 0.2s ease-out;
+}
+
+/* ============================================================
+   9. NAVBAR (sticky state + active link)
+   ============================================================ */
+#navbar {
+    transition: background-color 0.5s ease, backdrop-filter 0.5s ease, box-shadow 0.5s ease, padding 0.4s ease;
+}
+
+#navbar.nav-scrolled {
+    background-color: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 1px 0 rgba(255, 0, 60, 0.15);
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 1px;
+    background: var(--primary-red);
+    transition: width 0.35s ease;
+}
+
+.nav-link.active-link { color: var(--primary-red); }
+.nav-link.active-link::after { width: 100%; }
+
+/* ============================================================
+   10. MOBILE NAVIGATION (hamburger + panel + overlay)
+   ============================================================ */
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 60;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+.hamburger-btn.hamburger-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-btn.hamburger-open span:nth-child(2) { opacity: 0; }
+.hamburger-btn.hamburger-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 767px) {
+    .hamburger-btn { display: flex; }
+}
+
+#mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(78vw, 340px);
+    background: rgba(5, 5, 5, 0.98);
+    backdrop-filter: blur(16px);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.5s var(--ease-sharp);
+    z-index: 55;
+}
+
+#mobile-menu.menu-open { transform: translateX(0%); }
+
+#mobile-menu a {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+}
+
+#menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    z-index: 50;
+}
+
+#menu-overlay.overlay-visible { opacity: 1; visibility: visible; }
+
+/* ============================================================
+   11. SCROLL REVEAL ANIMATIONS
+   ============================================================ */
+.reveal {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.9s var(--ease-premium), transform 0.9s var(--ease-premium);
+    will-change: opacity, transform;
+}
+
+.reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-scale { transform: translateY(0) scale(0.94); }
+.reveal-scale.reveal-visible { transform: translateY(0) scale(1); }
+
+/* ============================================================
+   12. PREMIUM BUTTON
+   ============================================================ */
+.btn-premium {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease-sharp);
+    z-index: -1;
+}
+
+.btn-premium:hover::before { transform: scaleX(1); }
+
+/* ============================================================
+   13. IMAGE HOVER POLISH
+   ============================================================ */
+.img-hover-frame { overflow: hidden; }
+
+.img-hover-frame img {
+    transition: transform 1.2s var(--ease-premium), filter 1s ease;
+}
+
+.img-hover-frame:hover img { transform: scale(1.06); }
+
+/* ============================================================
+   14. SCROLL PROGRESS BAR
+   ============================================================ */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--primary-red);
+    box-shadow: 0 0 8px var(--primary-red);
+    z-index: 101;
+    transition: width 0.1s linear;
+}
+
+/* ============================================================
+   15. BACK TO TOP BUTTON
+   ============================================================ */
+#back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease, background-color 0.3s ease, border-color 0.3s ease;
+    z-index: 60;
+    cursor: pointer;
+}
+
+#back-to-top.btt-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+/* ============================================================
+   16. ANIMATED STAT PROGRESS BARS
+   ============================================================ */
+.stat-progress-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-top: 1.5rem;
+    overflow: hidden;
+}
+
+.stat-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-red);
+    box-shadow: 0 0 10px var(--primary-red);
+    transition: width 1.6s var(--ease-premium);
+}
+
+/* ============================================================
+   17. PREMIUM FOOTER
+   Luxury automotive footer: black / charcoal / silver, minimal
+   and modern. Built with the same design tokens as the rest of
+   the site so it reads as one continuous experience.
+   ============================================================ */
+.site-footer {
+    background: linear-gradient(180deg, var(--deep-black) 0%, var(--charcoal) 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 3.5rem;
+}
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+}
+
+.footer-brand-mark {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+}
+
+.footer-heading {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 1.75rem;
+}
+
+.footer-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.footer-link {
+    font-size: 0.85rem;
+    color: var(--silver-muted);
+    transition: color 0.3s ease, transform 0.3s var(--ease-premium);
+    width: fit-content;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: white;
+    transform: translateX(4px);
+}
+
+.footer-link:hover .footer-link-arrow { color: var(--primary-red); }
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--silver-muted);
+    margin-bottom: 1.1rem;
+    line-height: 1.5;
+}
+
+.footer-contact-item i {
+    color: var(--primary-red);
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.footer-contact-item a { color: inherit; transition: color 0.3s ease; }
+.footer-contact-item a:hover { color: white; }
+
+/* --- Newsletter --- */
+.newsletter-form {
+    display: flex;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.newsletter-form:focus-within { border-color: var(--primary-red); }
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.8rem;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-body);
+}
+
+.newsletter-form input[type="email"]::placeholder { color: #52525b; }
+.newsletter-form input[type="email"]:focus { outline: none; }
+
+.newsletter-form button {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 0 1.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+}
+
+.newsletter-form button:hover { background-color: white; color: var(--deep-black); }
+
+.newsletter-note {
+    font-size: 0.68rem;
+    color: #52525b;
+    margin-top: 0.75rem;
+    letter-spacing: 0.03em;
+}
+
+.newsletter-success {
+    font-size: 0.75rem;
+    color: var(--primary-red);
+    margin-top: 0.75rem;
+    display: none;
+}
+
+.newsletter-success.is-visible { display: block; }
+
+/* --- Social icons row (footer) --- */
+.footer-social-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-social-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    color: var(--silver-muted);
+    transition: all 0.3s var(--ease-premium);
+}
+
+.footer-social-icon:hover {
+    color: white;
+    border-color: var(--primary-red);
+    background: var(--primary-red);
+    transform: translateY(-3px);
+}
+
+/* --- Divider + legal row --- */
+.footer-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+    margin: 3rem 0 2rem;
+}
+
+.footer-legal-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.72rem;
+    color: #52525b;
+}
+
+.footer-legal-links {
+    display: flex;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.footer-legal-links a {
+    color: #71717a;
+    transition: color 0.3s ease;
+}
+
+.footer-legal-links a:hover { color: var(--primary-red); }
+
+.footer-credit {
+    font-size: 0.72rem;
+    color: #52525b;
+    letter-spacing: 0.02em;
+}
+
+.footer-credit-link {
+    color: var(--silver);
+    font-weight: 600;
+    position: relative;
+    text-decoration: none;
+    transition: color 0.35s ease;
+}
+
+.footer-credit-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: var(--primary-red);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--ease-premium);
+}
+
+.footer-credit-link:hover {
+    color: var(--primary-red);
+}
+
+.footer-credit-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Background watermark wordmark, unchanged from the original design */
+.footer-bg-wordmark {
+    font-size: 15vw;
+    font-weight: 900;
+    opacity: 0.05;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    user-select: none;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ============================================================
+   18. ACCESSIBILITY (focus states, reduced motion)
+   ============================================================ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primary-red);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-scale,
+    .scanner-line,
+    #navbar,
+    .btn-premium::before,
+    .img-hover-frame img,
+    .footer-link,
+    .footer-social-icon {
+        transition: none !important;
+        animation: none !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
