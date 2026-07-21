@@ -10,6 +10,13 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.veltrixmotors.com/">
 
+    <!-- Favicon / Touch Icons (Veltrix Motors official mark) -->
+    <link rel="icon" type="image/x-icon" href="assets/logos/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logos/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logos/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/logos/android-chrome-192x192.png">
+
     <!-- Open Graph / Social sharing -->
     <meta property="og:title" content="VELTRIX GX | The Definition of Velocity">
     <meta property="og:description" content="Crafted for the elite. 750HP. 0-100km/h in 3.2s. 820km range.">
@@ -50,7 +57,10 @@
 
     <!-- Professional Navigation -->
     <nav id="navbar" class="fixed w-full z-50 px-10 py-6 flex justify-between items-center bg-black/40 backdrop-blur-xl border-b border-white/5" aria-label="Primary navigation">
-        <a href="#" class="text-3xl font-black heading-tech tracking-tighter italic" aria-label="Veltrix GX home">VELTRIX<span class="text-red-600">GX</span></a>
+        <a href="#" class="inline-flex items-center gap-2 md:gap-3 text-3xl font-black heading-tech tracking-tighter italic" aria-label="Veltrix GX home">
+            <img src="assets/logos/veltrix-mark.png" alt="Veltrix Motors logo" width="40" height="40" class="h-7 w-7 md:h-10 md:w-10 object-contain shrink-0" loading="eager" decoding="async">
+            VELTRIX<span class="text-red-600">GX</span>
+        </a>
 
         <div class="hidden md:flex space-x-12 text-[10px] font-bold uppercase tracking-[0.5em]">
             <a href="#genesis" class="nav-link hover:text-red-600 transition">Genesis</a>
@@ -190,7 +200,8 @@
             <div class="footer-grid mb-4">
                 <!-- Brand column -->
                 <div>
-                    <a href="#" class="footer-brand-mark text-2xl italic uppercase inline-block mb-6" aria-label="Veltrix Motors home">
+                    <a href="#" class="footer-brand-mark inline-flex items-center gap-3 text-2xl italic uppercase mb-6" aria-label="Veltrix Motors home">
+                        <img src="assets/logos/veltrix-mark.png" alt="Veltrix Motors logo" width="36" height="36" class="h-8 w-8 object-contain shrink-0" loading="lazy" decoding="async">
                         VELTRIX<span class="text-red-600">GX</span>
                     </a>
                     <p class="text-zinc-500 text-sm leading-relaxed max-w-xs mb-8">
@@ -248,6 +259,10 @@
                     <div class="footer-contact-item">
                         <i class="fas fa-location-dot" aria-hidden="true"></i>
                         <span>Veltrix Motors Pavilion, Design District</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <a href="https://instagram.com/veltrixmotors.offical" target="_blank" rel="noopener noreferrer" aria-label="Follow Veltrix Motors on Instagram">Follow us on Instagram</a>
                     </div>
 
                     <form class="mt-8" aria-label="Newsletter subscription" id="newsletter-form">
